@@ -1,0 +1,14 @@
+name: Runner access diagnostic
+on:
+  push:
+    paths:
+      - '.github/workflows/runner-check.yml'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 2
+    steps:
+      - name: Confirm runner allocation
+        run: Write-Output "Runner assigned successfully"
